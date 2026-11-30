@@ -173,8 +173,8 @@ export default function Landing() {
         <div className="wrap row-between" style={{ gap: "12px 32px" }}>
           <div>Built for the Atrium Hookathon, UHI 11.</div>
           <div style={{ display: "flex", gap: 24 }}>
-            <a href="https://github.com/YOUR_ORG/ripcord">GitHub</a>
-            <a href="https://github.com/YOUR_ORG/ripcord/blob/main/docs/ARCHITECTURE.md">Docs</a>
+            <a href="https://github.com/Akanimoh12/Ripcord">GitHub</a>
+            <a href="https://github.com/Akanimoh12/Ripcord/blob/main/docs/ARCHITECTURE.md">Docs</a>
           </div>
         </div>
       </footer>

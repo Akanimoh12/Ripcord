@@ -4,6 +4,14 @@
 <p align="center"><b>The captain steers. You hold the rope.</b></p>
 <p align="center">A curated Uniswap v4 vault where every depositor sets their own stop-loss, and the hook exits them automatically.</p>
 
+<p align="center">
+  <a href="https://ripcord-ochre.vercel.app/"><b>Live app</b></a> ·
+  <a href="YOUTUBE_LINK"><b>Demo video</b></a> ·
+  <a href="https://github.com/Akanimoh12/Ripcord/blob/main/docs/Ripcord-Pitch.pptx"><b>Pitch deck</b></a> ·
+  <a href="https://github.com/Akanimoh12/Ripcord/blob/main/docs/ARCHITECTURE.md"><b>Architecture</b></a> ·
+  <a href="https://sepolia.uniscan.xyz/address/0x852F277621F5bdC3726999402Ed5f9274c41E8C0"><b>Hook on Uniscan</b></a>
+</p>
+
 ---
 
 ## What it is
@@ -18,6 +26,36 @@ In a shared vault everyone accepts the same risk. Ripcord keeps one curator-mana
 | The haul | `afterSwap` exits your share pro rata |
 
 Built for the **Atrium Hookathon, UHI 11**.
+
+## Live on Unichain Sepolia (1301)
+
+| Contract | Address |
+|---|---|
+| RipcordHook | [`0x852F277621F5bdC3726999402Ed5f9274c41E8C0`](https://sepolia.uniscan.xyz/address/0x852F277621F5bdC3726999402Ed5f9274c41E8C0) |
+| Swap router (PoolSwapTest) | [`0x5728A18BD064E4BB47Ab7754d18cF553B822370a`](https://sepolia.uniscan.xyz/address/0x5728A18BD064E4BB47Ab7754d18cF553B822370a) |
+| rWETH (faucet) | [`0x45Ed0851619790A66d1669738708D9020CB463c2`](https://sepolia.uniscan.xyz/address/0x45Ed0851619790A66d1669738708D9020CB463c2) |
+| rUSDC (faucet) | [`0xd17Fbf756b250297dFBc12d2Fe7A6c516FAE617C`](https://sepolia.uniscan.xyz/address/0xd17Fbf756b250297dFBc12d2Fe7A6c516FAE617C) |
+| Uniswap v4 PoolManager | [`0x00B036B58a818B1BC34d502D3fE730Db729e62AC`](https://sepolia.uniscan.xyz/address/0x00B036B58a818B1BC34d502D3fE730Db729e62AC) |
+
+The pool is rWETH/rUSDC with a 0.30% fee and tick spacing 60. The vault was seeded with about 100k rUSDC of value at 3,000 rUSDC per rWETH. All addresses are also in [contracts/deployments/1301.json](contracts/deployments/1301.json).
+
+---
+
+## At a glance
+
+| | |
+|---|---|
+| **Live app** | https://ripcord-ochre.vercel.app/ |
+| **Demo video** | YOUTUBE_LINK |
+| **Pitch deck** | [docs/Ripcord-Pitch.pptx](docs/Ripcord-Pitch.pptx) |
+| **Architecture** | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| **Network** | Unichain Sepolia (chain id 1301) |
+| **Hook contract** | [`0x852F277621F5bdC3726999402Ed5f9274c41E8C0`](https://sepolia.uniscan.xyz/address/0x852F277621F5bdC3726999402Ed5f9274c41E8C0) |
+| **Hook callbacks** | `beforeInitialize`, `beforeAddLiquidity`, `beforeSwap`, `afterSwap` |
+| **Tests** | 24 Foundry tests, incl. fuzzing (`cd contracts && forge test`) |
+| **Built for** | Atrium Hookathon, UHI 11 |
+
+---
 
 ## Repo layout
 
