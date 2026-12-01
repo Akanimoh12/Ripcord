@@ -21,6 +21,11 @@ export function RoughSeas() {
   const [sell, setSell] = useState("4");
 
   const price = ethPrice(spotSqrtPrice);
+  const sellAmount = parseUnitsSafe(sell, 18);
+  const buyAmount = parseUnitsSafe(((Number(sell) || 0) * (price ?? 3000)).toFixed(6), 6);
+  // an uncovered swap fails gas estimation, and wallets then report a confusing "gas limit too high"
+  const shortWeth = weth.balance !== undefined && sellAmount > weth.balance;
+  const shortUsdc = usdc.balance !== undefined && buyAmount > usdc.balance;
 
   async function faucet(token: `0x${string}`, label: string) {
     await tx.send(label, { address: token, abi: erc20Abi, functionName: "faucet" }).catch(() => {});
@@ -29,7 +34,7 @@ export function RoughSeas() {
   async function swap(zeroForOne: boolean) {
     const token = zeroForOne ? addresses.weth : addresses.usdc;
     const allowance = zeroForOne ? weth.allowance : usdc.allowance;
-    const amount = zeroForOne ? parseUnitsSafe(sell, 18) : parseUnitsSafe((Number(sell) * (price ?? 3000)).toFixed(6), 6);
+    const amount = zeroForOne ? sellAmount : buyAmount;
     if (amount === 0n || tickLower === undefined || tickUpper === undefined) return;
 
     if ((allowance ?? 0n) < amount) {
@@ -92,13 +97,19 @@ export function RoughSeas() {
             <div className="amount-unit">rWETH</div>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-            <button type="button" className="btn btn-md" disabled={!isConnected || tx.busy} onClick={() => swap(true).catch(() => {})}>
+            <button type="button" className="btn btn-md" disabled={!isConnected || tx.busy || shortWeth} onClick={() => swap(true).catch(() => {})}>
               SELL · STORM
             </button>
-            <button type="button" className="btn btn-ghost" disabled={!isConnected || tx.busy} onClick={() => swap(false).catch(() => {})}>
+            <button type="button" className="btn btn-ghost" disabled={!isConnected || tx.busy || shortUsdc} onClick={() => swap(false).catch(() => {})}>
               BUY · CALM
             </button>
           </div>
+          {(shortWeth || shortUsdc) && (
+            <div className="status status-error" role="alert">
+              Not enough {[shortWeth && "rWETH to sell", shortUsdc && "rUSDC to buy"].filter(Boolean).join(" or ")}. Use the
+              faucet or enter less.
+            </div>
+          )}
         </div>
       </div>
 
