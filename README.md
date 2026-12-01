@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://ripcord-ochre.vercel.app/"><b>Live app</b></a> ·
-  <a href="YOUTUBE_LINK"><b>Demo video</b></a> ·
+  <a href="https://youtu.be/nL0PjmJ_7FQ"><b>Demo video</b></a> ·
   <a href="https://github.com/Akanimoh12/Ripcord/blob/main/docs/Ripcord-Pitch.pptx"><b>Pitch deck</b></a> ·
   <a href="https://github.com/Akanimoh12/Ripcord/blob/main/docs/ARCHITECTURE.md"><b>Architecture</b></a> ·
   <a href="https://sepolia.uniscan.xyz/address/0x852F277621F5bdC3726999402Ed5f9274c41E8C0"><b>Hook on Uniscan</b></a>
@@ -46,7 +46,7 @@ The pool is rWETH/rUSDC with a 0.30% fee and tick spacing 60. The vault was seed
 | | |
 |---|---|
 | **Live app** | https://ripcord-ochre.vercel.app/ |
-| **Demo video** | YOUTUBE_LINK |
+| **Demo video** | https://youtu.be/nL0PjmJ_7FQ |
 | **Pitch deck** | [docs/Ripcord-Pitch.pptx](docs/Ripcord-Pitch.pptx) |
 | **Architecture** | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | **Network** | Unichain Sepolia (chain id 1301) |
